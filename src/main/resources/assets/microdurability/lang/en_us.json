@@ -1,0 +1,25 @@
+{
+  "microdurability.config": "microDurability Config",
+
+  "microdurability.config.armorBars": "Armor Bars",
+  "microdurability.config.armorBars.displayArmorBars": "Display armor bars",
+  "microdurability.config.armorBars.displayBarsForUndamagedArmor": "Display bars for undamaged armor",
+  "microdurability.config.armorBars.yOffset": "Additional vertical offset",
+  "microdurability.config.armorBars.useCustomBarColorForUndamagedArmor": "Use custom bar color for undamaged armor",
+  "microdurability.config.armorBars.useCustomBarColorForUndamagedArmor.desc": "If an armor piece is undamaged, its bar will have the defined custom color.",
+  "microdurability.config.armorBars.customBarColorForUndamagedArmor": "Custom bar color for undamaged armor (#ARGB format)",
+
+  "microdurability.config.lowDurabilityWarning": "Low Durability Warning",
+  "microdurability.config.lowDurabilityWarning.displayWarningForTools": "Display warning for tools",
+  "microdurability.config.lowDurabilityWarning.displayWarningForArmor": "Display warning for armor",
+  "microdurability.config.lowDurabilityWarning.onlyOnMendingItems": "Display only on mending items",
+  "microdurability.config.lowDurabilityWarning.minDurabilityPointsBeforeWarning": "Minimum durability points before showing the warning",
+  "microdurability.config.lowDurabilityWarning.minDurabilityPointsBeforeWarning.desc": "An item's durability has to be below both the minimum point value and the minimum percentage for the warning to show!",
+  "microdurability.config.lowDurabilityWarning.minDurabilityPercentageBeforeWarning": "Minimum durability percentage before showing the warning",
+  "microdurability.config.lowDurabilityWarning.minDurabilityPercentageBeforeWarning.desc": "An item's durability has to be below both the minimum point value and the minimum percentage for the warning to show!",
+  "microdurability.config.lowDurabilityWarning.blinkTime": "Blink speed (in seconds)",
+  "microdurability.config.lowDurabilityWarning.blinkTime.desc": "Set to 0 to disable blinking.",
+
+  "modmenu.summaryTranslation.microdurability": "A very minimal durability viewer",
+  "modmenu.descriptionTranslation.microdurability": "A very minimal durability viewer"
+}

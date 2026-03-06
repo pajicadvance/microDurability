@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "microdurability",
+  "version": "${version}",
+  "name": "microDurability",
+  "description": "A very minimal durability viewer",
+  "authors": ["pajic"],
+  "contact": {},
+  "license": "MIT",
+  "icon": "icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "me.pajic.microdurability.MicroDurability"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}",
+    "fzzy_config": "*"
+  }
+}
