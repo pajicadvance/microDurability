@@ -3,7 +3,7 @@ package me.pajic.microdurability;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
@@ -24,7 +24,7 @@ public class Renderer {
     private static final boolean TOOL_POUCH_LOADED = FabricLoader.getInstance().isModLoaded("toolpouch");
     private static float warningTimer = 0;
 
-    public static void renderDurabilityBars(GuiGraphics guiGraphics, DeltaTracker tickCounter) {
+    public static void renderDurabilityBars(GuiGraphicsExtractor guiGraphics, DeltaTracker tickCounter) {
         LocalPlayer player = MC.player;
         if (player != null) {
             if (isStatusAreaHidden()) return;
@@ -47,7 +47,7 @@ public class Renderer {
         updateTimer(tickCounter);
     }
 
-    public static void renderDurabilityWarning(GuiGraphics guiGraphics, DeltaTracker tickCounter) {
+    public static void renderDurabilityWarning(GuiGraphicsExtractor guiGraphics, DeltaTracker tickCounter) {
         LocalPlayer player = MC.player;
         if (player != null) {
             if (!MicroDurability.CONFIG.lowDurabilityWarning.displayWarningForTools.get()
@@ -74,7 +74,7 @@ public class Renderer {
         warningTimer -= tickCounter.getGameTimeDeltaTicks();
     }
 
-    private static boolean renderArmorWarning(GuiGraphics guiGraphics, LocalPlayer player, int x, int y) {
+    private static boolean renderArmorWarning(GuiGraphicsExtractor guiGraphics, LocalPlayer player, int x, int y) {
         for (ItemStack stack : getArmorStacks(player)) {
             if (!shouldWarn(stack)) continue;
             renderWarning(guiGraphics, x, y);
@@ -112,7 +112,7 @@ public class Renderer {
         return stacks;
     }
 
-    private static void renderBar(GuiGraphics guiGraphics, ItemStack stack, int x, int y) {
+    private static void renderBar(GuiGraphicsExtractor guiGraphics, ItemStack stack, int x, int y) {
         if (stack.isEmpty() || !stack.isDamageableItem()) return;
         if (!MicroDurability.CONFIG.armorBars.displayBarsForUndamagedArmor.get() && !stack.isDamaged()) return;
         int color = stack.getBarColor();
@@ -123,11 +123,11 @@ public class Renderer {
         renderGuiQuad(guiGraphics, x, y, stack.getBarWidth(), 1, color);
     }
 
-    private static void renderWarning(GuiGraphics graphics, int x, int y) {
+    private static void renderWarning(GuiGraphicsExtractor graphics, int x, int y) {
         graphics.blitSprite(RenderPipelines.GUI_TEXTURED, WARNING_TEXTURE, x - 3, y - 3, 16, 16);
     }
 
-    private static void renderGuiQuad(GuiGraphics guiGraphics, int x, int y, int width, int height, int color) {
+    private static void renderGuiQuad(GuiGraphicsExtractor guiGraphics, int x, int y, int width, int height, int color) {
         guiGraphics.fill(x, y, x + width, y + height, ARGB.opaque(color));
     }
 }
