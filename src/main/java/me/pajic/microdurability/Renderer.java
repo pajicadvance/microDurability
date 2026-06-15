@@ -109,8 +109,8 @@ public class Renderer {
             if (slot == EquipmentSlot.CHEST && TOOL_POUCH_LOADED) {
                 ItemStackTemplate template = ToolPouchCompat.tryGetElytra(player);
                 if (template != null) stack = template.create();
-                if (stack.isEmpty()) stack = player.getItemBySlot(slot);
             }
+            if (stack.isEmpty()) stack = player.getItemBySlot(slot);
             stacks.add(stack);
         }
         return stacks;
