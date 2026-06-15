@@ -10,6 +10,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 
@@ -105,8 +106,11 @@ public class Renderer {
         List<ItemStack> stacks = new ArrayList<>();
         for (EquipmentSlot slot : ARMOR_SLOTS) {
             ItemStack stack = ItemStack.EMPTY;
-            if (slot == EquipmentSlot.CHEST && TOOL_POUCH_LOADED) stack = ToolPouchCompat.tryGetElytra(player);
-            if (stack.isEmpty()) stack = player.getItemBySlot(slot);
+            if (slot == EquipmentSlot.CHEST && TOOL_POUCH_LOADED) {
+                ItemStackTemplate template = ToolPouchCompat.tryGetElytra(player);
+                if (template != null) stack = template.create();
+                if (stack.isEmpty()) stack = player.getItemBySlot(slot);
+            }
             stacks.add(stack);
         }
         return stacks;
